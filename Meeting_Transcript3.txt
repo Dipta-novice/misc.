@@ -1,0 +1,57 @@
+Priya: Hi everyone, thanks for joining. Alex, Chris — great to have you here from the client side. We’ve gathered today to discuss the progress on the AI-powered customer support assistant and finalize decisions on model integration, feedback handling, and deployment timelines.
+
+Alex: Thanks Priya, happy to be here. We’ve been going through the demo you sent over and had a few things flagged internally. Some really promising areas, but a few concerns as well.
+
+Chris: Same here. The language model responses are surprisingly good, but some answers feel too generic. Also, we noticed a couple of inaccuracies in product-specific details during the test cases.
+
+Aditi: Yeah — we’re currently using a fine-tuned LLaMA-2 model for general queries, combined with a retrieval-augmented generation setup for anything product-specific. The gaps you noticed might be coming from missing entries in the vector database.
+
+Alex: What’s the current setup for the knowledge base?
+
+Aditi: We’re using ChromaDB right now, populated with your product manuals, support articles, FAQs, and past ticket summaries. Embeddings are generated using Nomic’s embed-text model. We refresh it every 48 hours, but we’re thinking of moving to an event-driven update model so any new article or ticket automatically triggers a vector update.
+
+Chris: That would be better. Also, how are you handling conflicting information? For example, we noticed for one of our older products, the chatbot recommended an updated feature set that wasn’t actually compatible.
+
+Rajat: Good catch. That’s part of our metadata tagging plan. Each document chunk will carry metadata like product version, date of publication, and confidence score. During retrieval, we can filter out mismatched or outdated entries. That should reduce conflicts significantly.
+
+Alex: Makes sense. Another issue — we need a clear feedback loop. Some responses we’d like to flag or manually adjust. Is that possible?
+
+Aditi: Yes — we’re building a feedback API. Users can mark responses as helpful, incorrect, or incomplete. These get logged with context, and our admin dashboard lets your support leads review flagged cases. We’ll also use that dataset to fine-tune future model versions.
+
+Chris: That’s good. What about data privacy? Any conversation logs leaving our environment?
+
+Priya: No, nothing leaves your infrastructure. The entire solution runs within your VPC. We log queries and feedback locally, with encryption at rest and in transit. Plus, any personally identifiable info is masked before being stored.
+
+Alex: Great. Now about model explainability — our compliance team will definitely ask how these AI decisions are made.
+
+Rajat: Right now, we log retrieval sources for each response. So for every generated answer, you can see which documents contributed and the model’s confidence. We’re adding token-level attribution next month so you can trace specific phrases back to source data.
+
+Chris: That’s helpful. Also, how scalable is this? In peak seasons, our support volume triples.
+
+Aditi: We’ve load-tested up to 500 concurrent users with minimal latency. We’re running it on Kubernetes with autoscaling policies — if GPU inference queues build up, new pods are spun automatically.
+
+Alex: Good. Can you simulate a full outage fallback? If the AI assistant is down, we need to gracefully route users back to human agents.
+
+Priya: Absolutely. The application layer has health checks on the inference service. If it detects failures or response delays exceeding 3 seconds, it bypasses AI replies and escalates the chat to a live agent queue.
+
+Chris: Awesome. One last thing — are you integrating voice as well, or just chat for now?
+
+Aditi: Phase one is text-only. But we’ve started exploring Whisper-based transcription for inbound calls. Combined with the same retrieval pipeline, we should have a voice assistant prototype in Q4.
+
+Alex: Exciting. I think this is shaping up really well. What’s the updated timeline looking like?
+
+Priya: Beta deployment by mid-May, internal testing with your team for 3 weeks, then a staggered public rollout in June.
+
+Alex: Perfect. Chris — anything else?
+
+Chris: No, I’m good. Super excited about this. Thanks for addressing everything so clearly.
+
+Aditi: Thanks both — we’ll follow up with updated documentation and the feedback API spec by Friday.
+
+Rajat: I’ll also share the explainability module notes this week.
+
+Priya: Awesome. Thanks everyone — let’s reconnect next week to review the feedback dashboard prototype.
+
+Alex: Looking forward to it. Bye all.
+
+Chris: Thanks team. See you soon.

@@ -1,0 +1,11 @@
+langchain
+langchain_community
+langchain_google_genai
+ipykernel
+nltk 
+chromadb
+neo4j 
+scikit-learn 
+rank_bm25
+sentence-transformers
+einops

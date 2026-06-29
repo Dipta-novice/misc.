@@ -1,0 +1,112 @@
+
+Full Meeting Transcript — Project Sync with ABC Corp
+Date: April 18, 2025
+Participants:
+- Ananya (Project Manager)
+- Ravi (Developer)
+- Meera (UI/UX Designer)
+- Sarah (Client, ABC Corp)
+- David (ABC Corp, Product Head)
+
+Ananya: Good morning, everyone. Thanks for making the time. Sarah, David — it’s great to see you both again. How’s everything at your end?
+
+Sarah: Good morning, Ananya! Everything’s good. It’s been a busy couple of weeks, but we’ve been making good progress on our side.
+
+David: Yeah, I agree. And thanks to your team for those quick turnarounds last week — much appreciated.
+
+Ananya: Always a pleasure! Before we dive into updates, quick check — are we all okay for a 60-minute call today?
+
+Sarah: Yes, works for me.
+
+David: Same here.
+
+Ananya: Perfect. Let’s start with a quick recap of where we left off in the last meeting. So last Friday, we delivered Build 3.2 for the mobile and web dashboard, which included the notification feature, enhanced analytics, and some UI adjustments. Since then, our team has been gathering feedback from your side.
+
+Sarah: Yes, we received the build and tested it across multiple devices. There’s a lot of good progress. But, as expected, a few areas need adjustments.
+
+Ananya: Great — let’s go over them one by one.
+
+Dashboard Feedback
+
+Sarah: Starting with the dashboard — the loading time has improved, especially on desktop. But we still noticed a 3-4 second delay on mobile.
+
+Ravi: Thanks for flagging that. We did some optimization last week but left a couple of background services running for debugging purposes. I believe disabling those will reduce the delay by at least a second.
+
+David: That would be good — we need it around 1-2 seconds for a good user experience.
+
+Ravi: Agreed. I’ll make this a priority for tomorrow’s sprint.
+
+User Profile UI Issues
+
+Meera: On the UI side, Sarah mentioned last week that there was a layout issue with the user profile section. We’ve fixed the overlapping issue on Android, but we still see alignment issues on iPhones with smaller screens.
+
+Sarah: Yes, exactly. The profile picture overlaps the name and email, especially on iPhone SE and iPhone 12 Mini.
+
+Meera: Got it. I’ll adjust the layout constraints and test on those devices today.
+
+David: Also — can we add a fallback avatar for users without profile pictures? Currently, it leaves a blank space.
+
+Meera: Great suggestion. I’ll implement a default placeholder image.
+
+Notification Feature Discussion
+
+Ananya: Moving on to notifications — Ravi, could you give us a quick technical overview of what’s been done so far?
+
+Ravi: Sure. We’ve integrated Firebase for push notifications on mobile and added real-time web alerts through Socket.io. Right now, users get notified when there’s a new task assigned, an update on a ticket, or a system alert.
+
+Sarah: Nice. We tested those and most of them work well. But we noticed that some notifications don’t appear when the app is in the background.
+
+Ravi: Hmm — that’s likely due to app state management on iOS. I’ll look into adjusting the notification priority settings in Firebase.
+
+David: Another thing — can we schedule notifications for recurring reminders?
+
+Ravi: Yes — technically, we can set scheduled notifications on both Android and iOS. I’ll add this to our backlog for next week’s sprint.
+
+Performance Reports
+
+Ananya: Sarah, any feedback on the new analytics reports we rolled out last week?
+
+Sarah: Yes — they’re much clearer now. We especially like the monthly user activity graph. But it would be helpful if we could export these reports as PDFs.
+
+Ravi: Noted. We can implement a PDF export option. It’s relatively straightforward using jsPDF for web and native modules for mobile.
+
+David: While you’re at it — it’d be great to include the option for CSV export as well.
+
+Ravi: Definitely. I’ll include both export options in the next build.
+
+Upcoming Feature Roadmap
+
+Ananya: Before we wrap up, let’s quickly discuss what’s coming up. Here’s what we propose for the next sprint:
+- Finalize mobile dashboard performance optimization
+- Fix remaining UI issues on iPhone devices
+- Add fallback profile images
+- Integrate PDF and CSV export for reports
+- Set up scheduled push notifications
+
+Sarah: That sounds good. What’s the timeline looking like?
+
+Ananya: We’re targeting Build 3.3 for delivery next Thursday, and a demo call with your team on Friday afternoon. Does that work?
+
+Sarah: Yes, let’s lock that in.
+
+David: Works for me too.
+
+Casual Catch-Up
+
+Ananya: Before we close — any other points? Or non-project news to share?
+
+David: Well, our team is planning a small offsite next week. First time since COVID!
+
+Sarah: Yep! Hoping to finally meet the new joiners in person.
+
+Meera: That’s awesome! We should plan one too, Ravi — our team’s overdue for a get-together.
+
+Ravi: Totally!
+
+Ananya: Great — well, thank you everyone. Appreciate the feedback and the collaboration as always. Let’s reconvene next Friday for the demo.
+
+Sarah: Thanks, team!
+
+David: Good job, everyone. Catch you next week.
+
+End of Transcript

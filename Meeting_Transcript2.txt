@@ -1,0 +1,91 @@
+Neha: Good afternoon, everyone. Thanks for joining. Michael, Lisa — great to have you both here. As planned, we’re dedicating today’s meeting to finalizing the deployment strategy for the predictive analytics module and addressing concerns from your last feedback cycle.
+
+Michael: Thanks, Neha. Yes, glad to be here. We’ve been digging into the latest build and there’s a lot to unpack. Some things are working well, others we need to discuss in detail, especially around model drift handling and explainability.
+
+Lisa: Right — and we have some compliance-related concerns that came up during our review session this week. But we’ll get to those in a bit.
+
+Neha: Of course. Arjun, would you mind giving us a status update on where the product stands right now?
+
+Arjun: Sure. So currently, we’ve integrated the anomaly detection module into the production pipeline using the latest ensemble model, a combination of Gradient Boosted Trees, Isolation Forests, and a custom neural net-based classifier. It’s running in shadow mode alongside your live system. We’ve collected around two weeks of production data, and early indications show a 4.7% improvement in anomaly detection precision compared to your existing setup.
+
+Michael: That’s promising. But during our internal tests, we noticed that for some segments — specifically cross-border transactions — the false positive rate is higher than expected.
+
+Tanvi: Yes, we noticed that too. After digging into it, we realized that cross-border transactions have a different distribution of metadata and transaction patterns. We’re considering training a region-specific submodel or applying sample weighting to address that imbalance.
+
+Michael: Interesting. How are you currently monitoring for distribution shifts?
+
+Arjun: Right now we’re using KL divergence and Population Stability Index on key features like transaction amount, region, payment method, and merchant category. If either of those metrics crosses our 10% threshold compared to training data baselines, the system flags a drift event.
+
+Lisa: And what happens when that threshold is crossed? Are we retraining automatically?
+
+Arjun: Not exactly automatically — it triggers an approval request for retraining. Our pipeline schedules a model retraining job using the last 30 days of production data, provided it passes compliance checks.
+
+Lisa: Can you clarify — is this data properly anonymized at that stage? Our legal team insists that no raw personal identifiers should be reused, even in hashed form if reversibility exists.
+
+Tanvi: Yes — before entering the retraining pipeline, all personal identifiers are either fully removed or replaced with irreversible hashes. We also mask any indirect identifiers like email domains and device IDs. Additionally, we log every retraining job with metadata like start time, model version, dataset schema, and hyperparameter configs. You’ll be able to review these logs from the dashboard once it’s rolled out.
+
+Lisa: That’s good to hear. We’ll need a documented process audit on that — preferably a written whitepaper covering this end-to-end.
+
+Arjun: We can work on drafting that alongside the deployment prep.
+
+Michael: Now on to explainability. Our analysts are still struggling to understand why certain transactions get flagged. It’s not enough to say it’s because of outlier detection. We need feature-level explanations that are business-friendly.
+
+Arjun: We’ve integrated SHAP values into the pipeline for local interpretability. So now for each prediction, we can generate a ranked list of the top contributing features and their respective SHAP scores.
+
+Neha: We’ve also been prototyping a dashboard view where these feature attributions are visualized using waterfall and force plots. The idea is to help business users see why a prediction leans towards an anomaly or not.
+
+Michael: That’s a good step, but our finance team also wants to understand what a score of 0.78 or 0.43 really means in terms of confidence. Is that something you can expose?
+
+Tanvi: Well, anomaly scores are tricky because they’re relative by nature. But we can scale them into a risk percentile band — like low, medium, high, very high — based on historical score distributions. That should make it easier for non-technical users.
+
+Lisa: I like that. Also, are we accounting for potential proxy variables that could indirectly encode protected attributes? Even if we don’t use gender or age, certain location or device metadata can correlate.
+
+Tanvi: Yes — we ran bias evaluations using the AI Fairness 360 toolkit. We found minor disparities in approval rates across different device types and regions. The disparities were within acceptable thresholds, but we’re adding corrective constraints in the retraining phase to minimize this further.
+
+Michael: Can you quantify what ‘minor’ means here?
+
+Tanvi: Sure — for example, transactions from older Android devices had a 3% higher anomaly flagging rate compared to newer iPhones. We traced this to a higher incidence of failed payments from those devices in the historical dataset, but we’re adjusting the model to treat device type more cautiously.
+
+Lisa: That’s something we’ll need documented too — especially how you applied corrective constraints.
+
+Arjun: Understood — we’ll include it in the model card and deployment notes.
+
+Michael: Now about the deployment schedule. Initially we agreed on going live in two weeks, but with these new explainability and bias checks, do you realistically think it’s doable?
+
+Neha: I was going to raise that too. With the additional compliance validation and fairness audits, it would make sense to push it out by at least two more weeks.
+
+Lisa: From a compliance standpoint, yes — we’d need that time.
+
+Michael: Agreed. Also, we’d like to test the system under simulated stress conditions. How does the anomaly detection pipeline perform when we double the transaction volume or introduce sudden spikes?
+
+Arjun: Good point. We’ve been working on a load-testing suite using synthetic transaction data generated via CTGAN models. It replicates your real data distribution but adds outliers and bursts. We’ll use that to simulate peak loads and monitor system latency, false positive rates, and overall throughput.
+
+Michael: Excellent. I’d like to review those test results before deployment too.
+
+Lisa: And one last thing — are you planning to support on-prem deployments? For some of our government clients, cloud hosting is off the table.
+
+Arjun: It’s on our roadmap for Q3. We’re currently containerizing the inference service and developing Helm charts for Kubernetes. It should be fully deployable in on-prem environments by August.
+
+Michael: Great — we’ll want to be part of that beta program if possible.
+
+Neha: No problem — we’ll get you early access once it’s stable.
+
+Michael: Awesome. Anything else on your side?
+
+Neha: Just one more thing — we’ve been discussing adding explainability reports in PDF format that your compliance team can archive for each retraining event. Would that be useful?
+
+Lisa: Yes, definitely. That’ll make our documentation process a lot smoother.
+
+Tanvi: We’ll integrate that into the dashboard — PDF and CSV export options for all retraining events, performance metrics, bias audit results, and drift detection logs.
+
+Michael: Perfect. Okay, so summarizing next steps — Arjun finalizes drift thresholds and retraining trigger logic, Tanvi completes the bias audit report and sends it by Monday, Meera’s team enhances the audit logs and dashboard, we reschedule the go-live to four weeks from today, and we move forward with synthetic load testing.
+
+Lisa: And don’t forget the model documentation and whitepaper.
+
+Neha: Got it. Thanks everyone — great discussion. Let’s reconvene in two weeks for a working session.
+
+Michael: Thanks, team. Looking forward to those updates.
+
+Lisa: Good work. Talk soon.
+
+Neha: Take care, everyone.
